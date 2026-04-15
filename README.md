@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# task-board-spec
 
-## Getting Started
+本仓库的主要目的是**练习 [Spec Kit](https://github.com/github/spec-kit)（spec-kit）的工作流**：从需求描述出发，依次产出规格说明、计划、任务拆分等产物，再按需落到实现。仓库里的示例功能（任务看板）是为走通这套流程而搭的载体，而非面向生产的产品。
 
-First, run the development server:
+## 与本项目相关的 Spec Kit 内容
+
+| 位置                             | 说明                                                                                         |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| `.specify/`                      | Spec Kit 的配置、脚本与模板（如 constitution、plan、spec、tasks 等模板）                     |
+| `.cursor/skills/`                | 与 Spec Kit 命令对应的 Cursor 技能说明，便于在编辑器里按步骤执行                             |
+| `specs/001-task-board-workflow/` | 当前示例特性的设计产物：`spec.md`、`plan.md`、`tasks.md`、数据模型、OpenAPI 契约、快速开始等 |
+
+若你也在学习 spec-kit，建议从 `specs/` 下的文档读起，再对照 `.specify/templates/` 理解各阶段模板长什么样。
+
+## 本地运行（Next.js 应用）
+
+项目基于 [Next.js](https://nextjs.org)（`create-next-app` 脚手架）。安装依赖后启动开发服务器：
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+浏览器访问 [http://localhost:3000](http://localhost:3000)。修改 `app/page.tsx` 等源码会热更新。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+构建与检查：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm build
+pnpm lint
+```
 
-## Learn More
+## 延伸阅读
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js 文档](https://nextjs.org/docs)
+- [Spec Kit](https://github.com/github/spec-kit) — 规格驱动开发的工具与约定

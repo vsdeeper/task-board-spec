@@ -1,0 +1,35 @@
+---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# task-board-spec Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-04-14
+
+## Active Technologies
+
+- TypeScript 5.x, Node.js 20+ + Next.js 16.2.3, React 19.2.4, React DOM 19.2.4 (001-task-board-workflow)
+
+## Project Structure
+
+```text
+src/
+tests/
+```
+
+## Commands
+
+npm test && npm run lint
+
+## Code Style
+
+TypeScript 5.x, Node.js 20+: Follow standard conventions
+
+## Recent Changes
+
+- 001-task-board-workflow: Added TypeScript 5.x, Node.js 20+ + Next.js 16.2.3, React 19.2.4, React DOM 19.2.4
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

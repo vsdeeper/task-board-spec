@@ -1,0 +1,264 @@
+openapi: 3.0.3
+info:
+  title: Task Board API
+  version: 0.1.0
+  description: API contract for task creation, reordering, and status transition.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/tasks:
+    get:
+      summary: Get board snapshot
+      responses:
+        '200':
+          description: Current board snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BoardSnapshot'
+    post:
+      summary: Create a task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTaskRequest'
+      responses:
+        '201':
+          description: Task created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: title is required
+        '404':
+          description: Board or target column not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Column todo not found
+  /api/tasks/reorder:
+    post:
+      summary: Reorder tasks inside a status column
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderRequest'
+      responses:
+        '200':
+          description: Reorder applied
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tasks:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid reorder request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: orderedTaskIds contains duplicates
+        '404':
+          description: Column or task not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Task task-2 does not belong to column todo
+  /api/tasks/transition:
+    post:
+      summary: Move task to another status column
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionRequest'
+      responses:
+        '200':
+          description: Transition applied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid transition request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: toStatusColumnId is required
+        '404':
+          description: Task or target column not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Task task-999 not found
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+    Board:
+      type: object
+      required:
+        - id
+        - name
+        - columns
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        columns:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusColumn'
+    StatusColumn:
+      type: object
+      required:
+        - id
+        - boardId
+        - name
+        - order
+        - isTerminal
+      properties:
+        id:
+          type: string
+        boardId:
+          type: string
+        name:
+          type: string
+        order:
+          type: integer
+        isTerminal:
+          type: boolean
+    BoardColumnSnapshot:
+      type: object
+      required:
+        - column
+        - tasks
+      properties:
+        column:
+          $ref: '#/components/schemas/StatusColumn'
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Task'
+    BoardSnapshot:
+      type: object
+      required:
+        - board
+        - columns
+      properties:
+        board:
+          $ref: '#/components/schemas/Board'
+        columns:
+          type: array
+          items:
+            $ref: '#/components/schemas/BoardColumnSnapshot'
+    Task:
+      type: object
+      required:
+        - id
+        - boardId
+        - title
+        - statusColumnId
+        - position
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+        boardId:
+          type: string
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 2000
+          nullable: true
+        statusColumnId:
+          type: string
+        position:
+          type: integer
+          minimum: 0
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    CreateTaskRequest:
+      type: object
+      required:
+        - boardId
+        - title
+        - statusColumnId
+      properties:
+        boardId:
+          type: string
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 2000
+          nullable: true
+        statusColumnId:
+          type: string
+    ReorderRequest:
+      type: object
+      required:
+        - boardId
+        - statusColumnId
+        - orderedTaskIds
+      properties:
+        boardId:
+          type: string
+        statusColumnId:
+          type: string
+        orderedTaskIds:
+          type: array
+          minItems: 1
+          items:
+            type: string
+    TransitionRequest:
+      type: object
+      required:
+        - taskId
+        - toStatusColumnId
+      properties:
+        taskId:
+          type: string
+        toStatusColumnId:
+          type: string
